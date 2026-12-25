@@ -1,0 +1,83 @@
+/* ===== الألوان: الوضع الليلي ===== */
+:root {
+  --bg: #0d1030; --card: #181c48; --line: #2c3170;
+  --text: #eef0ff; --muted: #a3a8d6; --main: #7c5cff; --main2: #b06cff;
+  color-scheme: dark;
+}
+/* ===== الوضع النهاري ===== */
+:root[data-theme="light"] {
+  --bg: #f1f2fb; --card: #ffffff; --line: #dcdef2;
+  --text: #1b1e45; --muted: #5d6291;
+  color-scheme: light;
+}
+
+/* ===== التنسيق العام ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Tajawal', Tahoma, sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; line-height: 1.6; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1 { font-size: 1.7rem; }
+h2 { font-size: 1.2rem; margin-bottom: 10px; }
+
+/* ===== القائمة الجانبية ===== */
+.sidebar { width: 240px; background: var(--card); border-left: 1px solid var(--line); padding: 20px 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.logo { display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 1.3rem; margin-bottom: 20px; }
+.logo small { display: block; font-size: .75rem; color: var(--muted); }
+#nav button { display: block; width: 100%; text-align: right; background: none; border: 0; border-radius: 12px; padding: 10px 14px; margin-bottom: 4px; transition: .2s; }
+#nav button:hover { background: var(--line); }
+#nav button.active { background: linear-gradient(135deg, var(--main), var(--main2)); color: #fff; }
+
+/* ===== المحتوى والشريط العلوي ===== */
+.main { flex: 1; min-width: 0; padding: 20px; }
+.topbar { display: flex; gap: 10px; margin-bottom: 20px; }
+input, select, textarea { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.icon-btn { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; }
+#menuBtn { display: none; }
+
+/* ===== البطاقات والأزرار ===== */
+.head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 10px 0 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 14px; margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 6px 18px #0002; transition: transform .2s, border-color .2s; overflow-wrap: anywhere; }
+.card:hover { transform: translateY(-3px); border-color: var(--main); }
+.hero { background: linear-gradient(135deg, #4b32c3, #8b46d6); color: #fff; border-radius: 24px; padding: 28px; margin-bottom: 20px; }
+.stat b { display: block; font-size: 2rem; }
+.muted { color: var(--muted); }
+.btn { background: linear-gradient(135deg, var(--main), var(--main2)); color: #fff; border: 0; border-radius: 12px; padding: 9px 18px; transition: filter .2s; }
+.btn:hover { filter: brightness(1.15); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.done h3 { text-decoration: line-through; opacity: .6; }
+.tag { display: inline-block; border-radius: 8px; padding: 0 10px; background: var(--line); font-size: .85rem; }
+.tag.high { background: #d63b63; color: #fff; }
+.tag.mid { background: #b86e00; color: #fff; }
+.note { white-space: pre-wrap; }
+
+/* ===== دائرة الإنجاز والأشرطة ===== */
+.ring { width: 170px; aspect-ratio: 1; border-radius: 50%; margin: auto; display: grid; place-items: center; background: conic-gradient(var(--main2) calc(var(--p) * 1%), var(--line) 0); }
+.ring span { width: 135px; aspect-ratio: 1; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-size: 2rem; font-weight: 800; }
+.bar { height: 10px; background: var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 12px; }
+.bar i { display: block; height: 100%; background: var(--main2); }
+
+/* ===== التقويم ===== */
+.calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; margin-bottom: 20px; }
+.calendar button { background: var(--card); border: 1px solid var(--line); border-radius: 10px; min-height: 52px; }
+.calendar button.today { border: 2px solid var(--main2); }
+.calendar button.selected { background: var(--main); color: #fff; }
+.calendar small { display: block; font-size: .7rem; }
+
+/* ===== المؤقت والنافذة ===== */
+.timer { text-align: center; max-width: 420px; margin: auto; }
+.timer .row { justify-content: center; }
+#clock { font-size: 2.2rem; direction: ltr; }
+dialog { margin: auto; width: min(460px, 92vw); background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+dialog::backdrop { background: #000a; }
+label { display: block; margin-bottom: 10px; }
+.error { color: #ff6b8b; }
+
+/* ===== التجاوب مع الأجهزة ===== */
+@media (max-width: 800px) {
+  .sidebar { position: fixed; right: 0; z-index: 5; display: none; }
+  .sidebar.open { display: block; }
+  #menuBtn { display: block; }
+  .main { padding: 12px; }
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الطالب الذكي – Smart Student</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- القائمة الجانبية -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">🎓 <span>الطالب الذكي<small>Smart Student</small></span></div>
+    <nav id="nav"></nav>
+  </aside>
+
+  <div class="main">
+    <!-- الشريط العلوي: القائمة والبحث والمظهر -->
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button>
+      <input type="search" id="search" placeholder="🔍 ابحث في المواد والمهام والملخصات">
+      <button class="icon-btn" data-action="theme" aria-label="تغيير المظهر">🌓</button>
+    </header>
+
+    <!-- محتوى القسم الحالي -->
+    <main id="view"></main>
+  </div>
+
+  <!-- نافذة الإضافة والتعديل -->
+  <dialog id="modal">
+    <form id="form">
+      <h2 id="formTitle"></h2>
+      <div id="fields"></div>
+      <p class="error" id="error"></p>
+      <div class="row">
+        <button type="submit" class="btn">حفظ</button>
+        <button type="button" class="btn ghost" data-action="close">إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
